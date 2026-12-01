@@ -45,6 +45,8 @@
   .chip.hold{background:var(--amber-soft); color:var(--amber);}
   .chip.plan{background:#fff; border:1.5px solid var(--pink); color:var(--pink);}
   .chip.log{background:#fff; border:1.5px solid var(--sage); color:var(--sage);}
+  .more{background:none; border:none; color:var(--pink); font-weight:700;
+    font-size:12.5px; padding:0 2px; cursor:pointer; font-family:inherit;}
   .err{font-size:14px; color:var(--sub); padding:6px 0 10px;}
   footer{text-align:center; color:var(--sub); font-size:12px; margin-top:10px; line-height:1.7;}
 </style>
@@ -79,12 +81,25 @@
   }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function detailHtml(txt){
+    if(!txt) return "";
+    if(txt.length <= 120) return '<div class="detail">' + esc(txt) + '</div>';
+    return '<div class="detail">' + esc(txt.slice(0, 120)) +
+      '<span class="tail" style="display:none">' + esc(txt.slice(120)) + '</span>' +
+      ' <button type="button" class="more" onclick="toggleMore(this)">더보기</button></div>';
+  }
+  function toggleMore(btn){
+    var tail = btn.parentNode.querySelector(".tail");
+    var open = tail.style.display !== "none";
+    tail.style.display = open ? "none" : "inline";
+    btn.textContent = open ? "더보기" : "접기";
+  }
   function render(d){
     var items = (d.items || []).map(function(it){
       var cls = CHIP[it.state] || "wait";
       return '<div class="item"><div class="item-head"><div class="label">' + esc(it.label) +
         '</div><span class="chip ' + cls + '">' + esc(it.state) + '</span></div>' +
-        (it.detail ? '<div class="detail">' + esc(it.detail) + '</div>' : '') + '</div>';
+        detailHtml(it.detail) + '</div>';
     }).join("");
     if(!items) items = '<div class="err">아직 등록된 현황이 없어요</div>';
     return '<section class="card"><div class="card-top"><div><div class="agent">' + esc(d.agent) +
