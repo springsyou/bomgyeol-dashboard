@@ -503,6 +503,11 @@
   var nav = document.createElement('div');
   nav.className = 'pagenav';
   document.body.insertBefore(nav, document.body.firstChild);
+  var cta = document.createElement('a');
+  cta.href = 'https://springsyou.github.io/bomgyeol-dashboard/arun-checklist.html';
+  cta.textContent = '✅ 진행 체크리스트 열기 - 끝나면 여기서 체크하세요';
+  cta.style.cssText = 'flex:1 1 100%; background:#1a7f37; color:#fff; text-align:center; font-weight:800; font-size:16px; padding:11px 8px; border-radius:10px; text-decoration:none; margin-bottom:2px;';
+  nav.appendChild(cta);
   function show(i) {
     pages.forEach(function (p, j) { p.classList.toggle('active', i === j); });
     Array.prototype.forEach.call(nav.children, function (b, j) { b.classList.toggle('active', i === j); });
@@ -531,7 +536,5 @@
 })();
 </script>
 
-<style>body { padding-bottom: 84px !important; }</style>
-<a href="https://springsyou.github.io/bomgyeol-dashboard/arun-checklist.html" style="position:fixed; left:0; right:0; bottom:0; z-index:999; background:#1a7f37; color:#fff; text-decoration:none; font-weight:800; font-size:17.5px; text-align:center; padding:16px 10px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -3px 12px rgba(0,0,0,.3); display:block;">✅ 진행 체크리스트 열기 - 끝나면 여기서 체크하세요</a>
 </body>
 </html>
