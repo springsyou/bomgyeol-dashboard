@@ -457,7 +457,7 @@
 
 <style>
   .pagenav { position: sticky; top: 0; z-index: 50; background: #fff; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 2px; margin-bottom: 10px; border-bottom: 1px solid #e2e2e2; }
-  .pagenav button { flex: 1 1 23%; text-align: center; white-space: nowrap; border: 1px solid #c9d4c9; background: #f4f6f4; color: #333; border-radius: 999px; padding: 7px 2px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .pagenav button { flex: 1 1 23%; min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-align: center; white-space: nowrap; border: 1px solid #c9d4c9; background: #f4f6f4; color: #333; border-radius: 999px; padding: 7px 2px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
   .pagenav button.active { background: #33424f; border-color: #33424f; color: #fff; }
   .page { display: none; }
   .page.active { display: block; }
@@ -505,11 +505,12 @@
   var cta = document.createElement('a');
   cta.href = 'https://springsyou.github.io/bomgyeol-dashboard/arun-checklist.html';
   cta.textContent = '✅ 진행 체크리스트 열기 - 끝나면 여기서 체크하세요';
-  cta.style.cssText = 'flex:1 1 100%; background:#1a7f37; color:#fff; text-align:center; font-weight:800; font-size:16px; padding:11px 8px; border-radius:10px; text-decoration:none; margin-bottom:2px;';
+  cta.style.cssText = 'touch-action: manipulation; flex:1 1 100%; background:#1a7f37; color:#fff; text-align:center; font-weight:800; font-size:16px; padding:11px 8px; border-radius:10px; text-decoration:none; margin-bottom:2px;';
   nav.appendChild(cta);
+  var btns = [];
   function show(i) {
     pages.forEach(function (p, j) { p.classList.toggle('active', i === j); });
-    Array.prototype.forEach.call(nav.children, function (b, j) { b.classList.toggle('active', i === j); });
+    btns.forEach(function (b, j) { b.classList.toggle('active', i === j); });
     window.scrollTo(0, 0);
   }
   pages.forEach(function (p, i) {
@@ -517,6 +518,7 @@
     b.textContent = p.dataset.label;
     b.addEventListener('click', function () { show(i); });
     nav.appendChild(b);
+    btns.push(b);
     var pn = document.createElement('div');
     pn.className = 'prevnext';
     var prev = document.createElement('button');
