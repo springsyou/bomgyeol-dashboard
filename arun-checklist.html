@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아룬코스트 외국인 유치 체크리스트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Sans CJK KR", "Malgun Gothic", sans-serif; color:#222; margin:0; padding:24px 16px 48px; line-height:1.5; background:#f7f8f7; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  .sub { color:#777; font-size: 12.5px; margin-bottom: 16px; }
+  .progress-box { background:#fff; border:1px solid #dde3dd; border-radius:10px; padding:14px 16px; margin-bottom:20px; }
+  .progress-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .bar { height: 12px; background: #e7ebe7; border-radius: 6px; overflow: hidden; }
+  .bar > div { height: 100%; background: #3d8b4f; border-radius: 6px; transition: width .4s; }
+  h2 { font-size: 15.5px; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #33424f; }
+  .item { display: flex; align-items: flex-start; gap: 9px; background:#fff; border:1px solid #e3e7e3; border-radius:8px; padding:9px 12px; margin-bottom:6px; }
+  .item .label { flex: 1; font-size: 13.5px; }
+  .item .owner { color:#999; font-size: 11.5px; white-space: nowrap; margin-top: 2px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px; white-space: nowrap; margin-top: 1px; }
+  .chip.done { background: #e2f2e4; color: #1d7a1d; }
+  .chip.doing { background: #e1ecfb; color: #1c56ac; }
+  .chip.wait { background: #eeeeee; color: #777; }
+  .foot { margin-top: 28px; color:#999; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">아룬코스트 외국인 유치 체크리스트</h1>
+  <div class="sub" id="updated"></div>
+  <div class="progress-box">
+    <div class="progress-label" id="progress-label">진행률</div>
+    <div class="bar"><div id="bar-fill" style="width:0%"></div></div>
+  </div>
+  <div id="groups"></div>
+  <div class="foot">상태는 마케팅팀이 작업 진행에 따라 갱신합니다. 문의: 마케팅팀</div>
+</div>
+<script>
+  function chipClass(state) {
+    if (state === '완료') return 'done';
+    if (state === '진행 중') return 'doing';
+    return 'wait';
+  }
+  fetch('arun.json?t=' + Date.now()).then(r => r.json()).then(data => {
+    document.getElementById('title').textContent = data.title;
+    const d = new Date(data.updated_at);
+    document.getElementById('updated').textContent = '최종 갱신: ' + d.toLocaleString('ko-KR');
+    let total = 0, done = 0;
+    const root = document.getElementById('groups');
+    data.groups.forEach(g => {
+      const h = document.createElement('h2');
+      h.textContent = g.name;
+      root.appendChild(h);
+      g.items.forEach(it => {
+        total++;
+        if (it.state === '완료') done++;
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = '<span class="chip ' + chipClass(it.state) + '">' + it.state + '</span>' +
+          '<span class="label"></span><span class="owner"></span>';
+        row.querySelector('.label').textContent = it.label;
+        row.querySelector('.owner').textContent = it.owner || '';
+        root.appendChild(row);
+      });
+    });
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('progress-label').textContent = '전체 진행률 ' + pct + '% (' + done + '/' + total + ' 완료)';
+    document.getElementById('bar-fill').style.width = pct + '%';
+  }).catch(e => {
+    document.getElementById('progress-label').textContent = '데이터를 불러오지 못했습니다.';
+  });
+</script>
+</body>
+</html>
