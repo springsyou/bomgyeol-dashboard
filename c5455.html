@@ -620,6 +620,8 @@
 </style>
 </head>
 <body>
+
+<!-- ═════════════════ HERO ═════════════════ -->
 <div class="export-card" id="card-hero-54" role="button" aria-label="card-hero">
   <div class="hero">
     <div class="hero-text">
@@ -655,7 +657,139 @@
           <path id="mini" d="M0-26L-9-9H-4L-12 6H12L4-9H9Z"/>
         </defs>
 
-        
+        <!-- sky -->
+        <rect width="320" height="400" fill="url(#sky)"/>
+
+        <!-- moon -->
+        <circle cx="238" cy="78" r="44" fill="#FFE9A8" opacity=".14"/>
+        <circle cx="238" cy="78" r="26" fill="#FFE9A8" mask="url(#moonMask)"/>
+
+        <!-- stars -->
+        <g fill="#FFE9A8">
+          <use href="#sp" transform="translate(72 62)"/>
+          <use href="#sp" transform="translate(132 38) scale(.7)"/>
+          <use href="#sp" transform="translate(186 96) scale(.6)"/>
+          <use href="#sp" transform="translate(284 134) scale(.55)"/>
+          <use href="#sp" transform="translate(44 112) scale(.5)"/>
+          <circle cx="102" cy="96" r="1.8"/>
+          <circle cx="160" cy="68" r="1.5"/>
+          <circle cx="206" cy="40" r="1.6"/>
+          <circle cx="112" cy="28" r="1.3"/>
+          <circle cx="296" cy="100" r="1.4"/>
+          <circle cx="30" cy="150" r="1.3"/>
+        </g>
+
+        <!-- far hills -->
+        <path d="M0 262Q60 226 130 252T260 236Q300 230 320 244V400H0Z" fill="#6C9C7D"/>
+        <g fill="#47745A">
+          <use href="#mini" transform="translate(96 262)"/>
+          <use href="#mini" transform="translate(116 268) scale(.8)"/>
+          <use href="#mini" transform="translate(214 258) scale(.9)"/>
+          <use href="#mini" transform="translate(234 264) scale(.75)"/>
+        </g>
+        <path d="M0 288Q90 254 180 282T320 270V400H0Z" fill="#5C8E6C"/>
+
+        <!-- garland -->
+        <path d="M16 120Q160 190 304 110" fill="none" stroke="#F6E7C8" stroke-width="1.8" stroke-linecap="round"/>
+        <g>
+          <path d="M35 133L55 134L45 156Z" fill="#FFE08A"/>
+          <path d="M78 146L98 147L88 169Z" fill="#F4A58C"/>
+          <path d="M121 153L141 153L131 175Z" fill="#CFE8B8"/>
+          <path d="M164 152L184 151L174 173Z" fill="#E88F66"/>
+          <path d="M208 145L228 143L218 166Z" fill="#FFE08A"/>
+          <path d="M251 131L271 128L261 151Z" fill="#F4A58C"/>
+        </g>
+
+        <!-- left pine -->
+        <rect x="32" y="236" width="8" height="100" fill="#6B4A38"/>
+        <path d="M36 96L8 150H64Z" fill="#4F7A5A"/>
+        <path d="M36 128L2 190H70Z" fill="#456F52"/>
+        <path d="M36 168L-4 236H76Z" fill="#3C6449"/>
+        <!-- right pine -->
+        <rect x="284" y="244" width="8" height="90" fill="#6B4A38"/>
+        <path d="M288 110L264 156H312Z" fill="#4F7A5A"/>
+        <path d="M288 140L258 196H318Z" fill="#456F52"/>
+        <path d="M288 178L252 244H324Z" fill="#3C6449"/>
+
+        <!-- ground -->
+        <path d="M0 322Q160 298 320 322V400H0Z" fill="#8FB57A"/>
+        <path d="M0 362Q160 345 320 364V400H0Z" fill="#7BA568"/>
+
+        <!-- tent -->
+        <ellipse cx="150" cy="340" rx="96" ry="8" fill="#4F7F4B" opacity=".45"/>
+        <!-- guy lines -->
+        <g stroke="#F6E7C8" stroke-width="1.6" stroke-linecap="round">
+          <path d="M110 270L48 342"/>
+          <path d="M190 270L250 342"/>
+        </g>
+        <g stroke="#6B4A38" stroke-width="3" stroke-linecap="round">
+          <path d="M46 338L52 346"/>
+          <path d="M252 338L246 346"/>
+        </g>
+        <path d="M150 205L70 335H150Z" fill="#E88F66"/>
+        <path d="M150 205L230 335H150Z" fill="#DB7C54"/>
+        <path d="M70 335L150 205L230 335" fill="none" stroke="#F6D2B0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- door -->
+        <path d="M150 232L120 335H180Z" fill="#5A3E33"/>
+        <path d="M150 246L129 335H171Z" fill="#FFD58A"/>
+        <ellipse cx="150" cy="332" rx="20" ry="5" fill="#F4A957" opacity=".7"/>
+        <path d="M150 232L120 335L100 335Q124 290 150 232Z" fill="#F4B792"/>
+        <path d="M150 232L180 335L200 335Q176 290 150 232Z" fill="#F0A47D"/>
+        <!-- tent flag -->
+        <path d="M150 205V183" stroke="#6B4A38" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 183L170 190L150 197Z" fill="#FFE08A"/>
+        <circle cx="150" cy="205" r="3.4" fill="#F6D2B0"/>
+
+        <!-- lantern -->
+        <circle cx="92" cy="362" r="26" fill="url(#glow)" opacity=".7"/>
+        <g transform="translate(82 0)">
+          <path d="M0 398V352Q0 344 10 344" fill="none" stroke="#6B4A38" stroke-width="3" stroke-linecap="round"/>
+          <path d="M3 351H17L15 346H5Z" fill="#6B4A38"/>
+          <rect x="5" y="351" width="10" height="16" rx="2" fill="#FFD58A"/>
+          <rect x="5" y="351" width="10" height="16" rx="2" fill="none" stroke="#6B4A38" stroke-width="1.2"/>
+          <rect x="3" y="366" width="14" height="3.4" rx="1.7" fill="#6B4A38"/>
+        </g>
+
+        <!-- campfire -->
+        <circle cx="258" cy="356" r="50" fill="url(#glow)"/>
+        <g>
+          <path d="M258 328C270 344 281 354 277 368C274 379 242 379 239 368C236 356 250 350 258 328Z" fill="#F58B4C"/>
+          <path d="M258 343C266 353 271 360 268 369C265 377 251 377 248 369C246 361 254 356 258 343Z" fill="#FFB84D"/>
+          <path d="M258 356C262 361 264 365 262 370C260 375 256 375 254 370C253 366 256 361 258 356Z" fill="#FFF0B5"/>
+        </g>
+        <g>
+          <rect x="237" y="374" width="42" height="9" rx="4.5" fill="#7A4E37" transform="rotate(-13 258 378)"/>
+          <rect x="237" y="374" width="42" height="9" rx="4.5" fill="#8C5C42" transform="rotate(13 258 378)"/>
+        </g>
+        <g>
+          <ellipse cx="234" cy="384" rx="7" ry="4.5" fill="#D8D2C0"/>
+          <ellipse cx="247" cy="390" rx="7.5" ry="4.5" fill="#BDB6A3"/>
+          <ellipse cx="262" cy="392" rx="7" ry="4.5" fill="#D8D2C0"/>
+          <ellipse cx="277" cy="390" rx="7.5" ry="4.5" fill="#BDB6A3"/>
+          <ellipse cx="288" cy="384" rx="6.5" ry="4.5" fill="#D8D2C0"/>
+        </g>
+        <g fill="#FFD27A">
+          <circle cx="270" cy="320" r="1.8"/>
+          <circle cx="247" cy="314" r="1.4"/>
+          <circle cx="282" cy="332" r="1.2"/>
+          <circle cx="240" cy="330" r="1.2"/>
+        </g>
+
+        <!-- grass tufts -->
+        <g stroke="#5E8F55" stroke-width="2" stroke-linecap="round" fill="none">
+          <use href="#tuft" transform="translate(30 384)"/>
+          <use href="#tuft" transform="translate(150 388)"/>
+          <use href="#tuft" transform="translate(200 374)"/>
+          <use href="#tuft" transform="translate(304 388)"/>
+          <use href="#tuft" transform="translate(124 398) scale(.8)"/>
+          <use href="#tuft" transform="translate(60 372) scale(.8)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+
 <div class="export-card" id="card-hero-55" role="button" aria-label="card-hero">
   <div class="hero">
     <div class="hero-text">
@@ -691,6 +825,137 @@
           <path id="mini" d="M0-26L-9-9H-4L-12 6H12L4-9H9Z"/>
         </defs>
 
-        
-</body>
-</html>
+        <!-- sky -->
+        <rect width="320" height="400" fill="url(#sky)"/>
+
+        <!-- moon -->
+        <circle cx="238" cy="78" r="44" fill="#FFE9A8" opacity=".14"/>
+        <circle cx="238" cy="78" r="26" fill="#FFE9A8" mask="url(#moonMask)"/>
+
+        <!-- stars -->
+        <g fill="#FFE9A8">
+          <use href="#sp" transform="translate(72 62)"/>
+          <use href="#sp" transform="translate(132 38) scale(.7)"/>
+          <use href="#sp" transform="translate(186 96) scale(.6)"/>
+          <use href="#sp" transform="translate(284 134) scale(.55)"/>
+          <use href="#sp" transform="translate(44 112) scale(.5)"/>
+          <circle cx="102" cy="96" r="1.8"/>
+          <circle cx="160" cy="68" r="1.5"/>
+          <circle cx="206" cy="40" r="1.6"/>
+          <circle cx="112" cy="28" r="1.3"/>
+          <circle cx="296" cy="100" r="1.4"/>
+          <circle cx="30" cy="150" r="1.3"/>
+        </g>
+
+        <!-- far hills -->
+        <path d="M0 262Q60 226 130 252T260 236Q300 230 320 244V400H0Z" fill="#6C9C7D"/>
+        <g fill="#47745A">
+          <use href="#mini" transform="translate(96 262)"/>
+          <use href="#mini" transform="translate(116 268) scale(.8)"/>
+          <use href="#mini" transform="translate(214 258) scale(.9)"/>
+          <use href="#mini" transform="translate(234 264) scale(.75)"/>
+        </g>
+        <path d="M0 288Q90 254 180 282T320 270V400H0Z" fill="#5C8E6C"/>
+
+        <!-- garland -->
+        <path d="M16 120Q160 190 304 110" fill="none" stroke="#F6E7C8" stroke-width="1.8" stroke-linecap="round"/>
+        <g>
+          <path d="M35 133L55 134L45 156Z" fill="#FFE08A"/>
+          <path d="M78 146L98 147L88 169Z" fill="#F4A58C"/>
+          <path d="M121 153L141 153L131 175Z" fill="#CFE8B8"/>
+          <path d="M164 152L184 151L174 173Z" fill="#E88F66"/>
+          <path d="M208 145L228 143L218 166Z" fill="#FFE08A"/>
+          <path d="M251 131L271 128L261 151Z" fill="#F4A58C"/>
+        </g>
+
+        <!-- left pine -->
+        <rect x="32" y="236" width="8" height="100" fill="#6B4A38"/>
+        <path d="M36 96L8 150H64Z" fill="#4F7A5A"/>
+        <path d="M36 128L2 190H70Z" fill="#456F52"/>
+        <path d="M36 168L-4 236H76Z" fill="#3C6449"/>
+        <!-- right pine -->
+        <rect x="284" y="244" width="8" height="90" fill="#6B4A38"/>
+        <path d="M288 110L264 156H312Z" fill="#4F7A5A"/>
+        <path d="M288 140L258 196H318Z" fill="#456F52"/>
+        <path d="M288 178L252 244H324Z" fill="#3C6449"/>
+
+        <!-- ground -->
+        <path d="M0 322Q160 298 320 322V400H0Z" fill="#8FB57A"/>
+        <path d="M0 362Q160 345 320 364V400H0Z" fill="#7BA568"/>
+
+        <!-- tent -->
+        <ellipse cx="150" cy="340" rx="96" ry="8" fill="#4F7F4B" opacity=".45"/>
+        <!-- guy lines -->
+        <g stroke="#F6E7C8" stroke-width="1.6" stroke-linecap="round">
+          <path d="M110 270L48 342"/>
+          <path d="M190 270L250 342"/>
+        </g>
+        <g stroke="#6B4A38" stroke-width="3" stroke-linecap="round">
+          <path d="M46 338L52 346"/>
+          <path d="M252 338L246 346"/>
+        </g>
+        <path d="M150 205L70 335H150Z" fill="#E88F66"/>
+        <path d="M150 205L230 335H150Z" fill="#DB7C54"/>
+        <path d="M70 335L150 205L230 335" fill="none" stroke="#F6D2B0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- door -->
+        <path d="M150 232L120 335H180Z" fill="#5A3E33"/>
+        <path d="M150 246L129 335H171Z" fill="#FFD58A"/>
+        <ellipse cx="150" cy="332" rx="20" ry="5" fill="#F4A957" opacity=".7"/>
+        <path d="M150 232L120 335L100 335Q124 290 150 232Z" fill="#F4B792"/>
+        <path d="M150 232L180 335L200 335Q176 290 150 232Z" fill="#F0A47D"/>
+        <!-- tent flag -->
+        <path d="M150 205V183" stroke="#6B4A38" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 183L170 190L150 197Z" fill="#FFE08A"/>
+        <circle cx="150" cy="205" r="3.4" fill="#F6D2B0"/>
+
+        <!-- lantern -->
+        <circle cx="92" cy="362" r="26" fill="url(#glow)" opacity=".7"/>
+        <g transform="translate(82 0)">
+          <path d="M0 398V352Q0 344 10 344" fill="none" stroke="#6B4A38" stroke-width="3" stroke-linecap="round"/>
+          <path d="M3 351H17L15 346H5Z" fill="#6B4A38"/>
+          <rect x="5" y="351" width="10" height="16" rx="2" fill="#FFD58A"/>
+          <rect x="5" y="351" width="10" height="16" rx="2" fill="none" stroke="#6B4A38" stroke-width="1.2"/>
+          <rect x="3" y="366" width="14" height="3.4" rx="1.7" fill="#6B4A38"/>
+        </g>
+
+        <!-- campfire -->
+        <circle cx="258" cy="356" r="50" fill="url(#glow)"/>
+        <g>
+          <path d="M258 328C270 344 281 354 277 368C274 379 242 379 239 368C236 356 250 350 258 328Z" fill="#F58B4C"/>
+          <path d="M258 343C266 353 271 360 268 369C265 377 251 377 248 369C246 361 254 356 258 343Z" fill="#FFB84D"/>
+          <path d="M258 356C262 361 264 365 262 370C260 375 256 375 254 370C253 366 256 361 258 356Z" fill="#FFF0B5"/>
+        </g>
+        <g>
+          <rect x="237" y="374" width="42" height="9" rx="4.5" fill="#7A4E37" transform="rotate(-13 258 378)"/>
+          <rect x="237" y="374" width="42" height="9" rx="4.5" fill="#8C5C42" transform="rotate(13 258 378)"/>
+        </g>
+        <g>
+          <ellipse cx="234" cy="384" rx="7" ry="4.5" fill="#D8D2C0"/>
+          <ellipse cx="247" cy="390" rx="7.5" ry="4.5" fill="#BDB6A3"/>
+          <ellipse cx="262" cy="392" rx="7" ry="4.5" fill="#D8D2C0"/>
+          <ellipse cx="277" cy="390" rx="7.5" ry="4.5" fill="#BDB6A3"/>
+          <ellipse cx="288" cy="384" rx="6.5" ry="4.5" fill="#D8D2C0"/>
+        </g>
+        <g fill="#FFD27A">
+          <circle cx="270" cy="320" r="1.8"/>
+          <circle cx="247" cy="314" r="1.4"/>
+          <circle cx="282" cy="332" r="1.2"/>
+          <circle cx="240" cy="330" r="1.2"/>
+        </g>
+
+        <!-- grass tufts -->
+        <g stroke="#5E8F55" stroke-width="2" stroke-linecap="round" fill="none">
+          <use href="#tuft" transform="translate(30 384)"/>
+          <use href="#tuft" transform="translate(150 388)"/>
+          <use href="#tuft" transform="translate(200 374)"/>
+          <use href="#tuft" transform="translate(304 388)"/>
+          <use href="#tuft" transform="translate(124 398) scale(.8)"/>
+          <use href="#tuft" transform="translate(60 372) scale(.8)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+</div></div></body></html>
