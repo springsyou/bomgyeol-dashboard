@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+  @import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: "Pretendard", sans-serif; }
+  #thumb {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at 20% 15%, #FFFCE0 0%, #EFF9DF 50%, #DCF0C7 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 36px;
+    padding: 28px;
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(45, 95, 59, 0.08) 2px, transparent 2px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .moon-badge {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1B3B2B;
+    color: #FFF9D6;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 16px rgba(27, 59, 43, 0.18);
+  }
+  .title-main {
+    position: relative;
+    z-index: 2;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 98px;
+    line-height: 1.05;
+    color: #163A28;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-shadow: 0 4px 0 rgba(255,255,255,0.85);
+  }
+  .title-num-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: 6px;
+    display: inline-block;
+  }
+  .title-num-bg {
+    position: absolute;
+    left: -12px; right: -12px; bottom: 8px; height: 42px;
+    background: #FFE066;
+    border-radius: 14px;
+    z-index: -1;
+    transform: rotate(-1.2deg);
+  }
+  .title-num {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 132px;
+    line-height: 1.0;
+    color: #E8633A;
+    letter-spacing: -0.03em;
+    text-shadow: 0 5px 0 #FFFFFF;
+  }
+  .tent-corner {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    width: 170px;
+    height: 170px;
+    opacity: 0.22;
+    z-index: 1;
+  }
+  .sub-pill {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #2B593F;
+    background: rgba(255,255,255,0.88);
+    padding: 8px 22px;
+    border-radius: 999px;
+    border: 2.5px solid #B7D9A2;
+  }
+</style>
+</head>
+<body>
+<div id="thumb">
+  <div class="dots"></div>
+  <svg class="tent-corner" viewBox="0 0 120 120" fill="none">
+    <path d="M60 16 L108 104 H12 Z" fill="#1B3B2B"/>
+    <path d="M60 44 L80 104 H40 Z" fill="#E8633A"/>
+  </svg>
+  <div class="moon-badge">⛺ 여시 캠시들</div>
+  <div class="title-main">캠핑달글</div>
+  <div class="title-num-wrap">
+    <div class="title-num-bg"></div>
+    <div class="title-num">53차</div>
+  </div>
+  <div class="sub-pill">겨울 캠핑 안전하게</div>
+</div>
+</body>
+</html>
