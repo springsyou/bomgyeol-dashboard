@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>봄결 잡화점 NO.07 — 아이폰 에디토리얼 모노 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E5E5E5;
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
+    color: #18181B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+  }
+  .page {
+    width: 390px;
+    height: 845px;
+    background: #F8F7F4;
+    position: relative;
+    overflow: hidden;
+    padding: 48px 24px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+  .serif { font-family: 'Noto Serif KR', serif; }
+
+  /* 공통 상단 바 & 미니멀 탭 */
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #8C8A82;
+    margin-bottom: 12px;
+  }
+  .tab-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E4E2DC;
+    margin-bottom: 18px;
+  }
+  .tab-row-main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tab-row-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .tab {
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 5px 0;
+    border-radius: 6px;
+    color: #6B6962;
+    background: #F0EEE9;
+  }
+  .tab.active {
+    background: #18181B;
+    color: #F8F7F4;
+    font-weight: 600;
+  }
+  .tab-m {
+    text-align: center;
+    font-size: 9.5px;
+    padding: 4px 0;
+    border-radius: 5px;
+    color: #78756E;
+    background: transparent;
+  }
+  .tab-m.active {
+    background: #18181B;
+    color: #F8F7F4;
+    font-weight: 600;
+  }
+
+  /* P1: 표지 */
+  .cover-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 20px;
+  }
+  .cover-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    color: #8C8A82;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #18181B;
+    margin-bottom: 14px;
+  }
+  .cover-line {
+    width: 28px;
+    height: 1px;
+    background: #18181B;
+    margin: 0 auto 14px;
+  }
+  .cover-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #6B6962;
+    line-height: 1.8;
+  }
+  .cover-fields {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  .field-row + .field-row {
+    border-top: 1px solid #F0EEE9;
+  }
+  .field-label {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: #8C8A82;
+  }
+  .field-val {
+    font-size: 11px;
+    color: #C4C1B8;
+    letter-spacing: 0.06em;
+  }
+  .cover-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 100px;
+    background: #18181B;
+    color: #F8F7F4;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+  .cover-spec {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #A19E96;
+    margin-top: 14px;
+  }
+
+  /* P2: 인덱스 */
+  .idx-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .idx-title {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .idx-sub {
+    font-size: 10.5px;
+    color: #8C8A82;
+  }
+  .idx-tip {
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 10.5px;
+    color: #52525B;
+    line-height: 1.6;
+  }
+  .idx-tip strong { color: #18181B; font-weight: 600; }
+  .sec-label {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: #8C8A82;
+    margin-bottom: 8px;
+  }
+  .year-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .year-card .left { font-size: 12px; font-weight: 500; }
+  .year-card .right { font-size: 10px; color: #8C8A82; }
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .m-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .m-card .num { font-size: 13px; font-weight: 600; color: #18181B; margin-right: 6px; }
+  .m-card .name { font-size: 11px; color: #52525B; }
+  .m-card .arrow { font-size: 10px; color: #B4B1A9; }
+  .note-row {
+    background: #F2F0EB;
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #3F3F46;
+  }
+
+  /* P4: 먼슬리 (텍스트 입력 기준 · 넓직한 레이아웃) */
+  .m-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+  .m-num-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .m-num {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .m-eng {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: #6B6962;
+  }
+  .m-nav {
+    font-size: 10.5px;
+    color: #78756E;
+    display: flex;
+    gap: 12px;
+  }
+  .cal-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 14px;
+    padding: 10px 10px 10px;
+    margin-bottom: 12px;
+  }
+  .cal-dow {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 9px;
+    color: #8C8A82;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #F0EEE9;
+  }
+  .cal-dow .sun { color: #A15C5C; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .cal-cell {
+    height: 44px;
+    border-right: 1px solid #F3F1EC;
+    border-bottom: 1px solid #F3F1EC;
+    padding: 4px 4px;
+    font-size: 8px;
+    color: #C4C1B8;
+  }
+  .cal-cell:nth-child(7n) { border-right: none; }
+  .cal-cell:nth-last-child(-n+7) { border-bottom: none; }
+
+  /* 텍스트 입력용 넓직한 카드 */
+  .text-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E4DD;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .text-card.focus {
+    height: 108px;
+  }
+  .text-card.todo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+  .card-label {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: #8C8A82;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F2F0EB;
+  }
+  .todo-item:last-child { border-bottom: none; }
+  .chk {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #C4C1B8;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .page-foot {
+    position: absolute;
+    bottom: 16px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    color: #A19E96;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page" id="p1">
+  <div class="top-meta">
+    <span>BOMGYEOL · 봄결 잡화점</span>
+    <span>NO.07 · MONO</span>
+  </div>
+  <div class="cover-center">
+    <div class="cover-kicker">PERPETUAL MONTHLY PLANNER</div>
+    <div class="cover-title serif">만년 먼슬리</div>
+    <div class="cover-line"></div>
+    <div class="cover-sub">MONO · EDITORIAL<br>MOBILE TEXT EDITION</div>
+  </div>
+  <div class="cover-fields">
+    <div class="field-row">
+      <span class="field-label">NAME</span>
+      <span class="field-val">이름을 입력하세요</span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">YEAR</span>
+      <span class="field-val">2026 —</span>
+    </div>
+  </div>
+  <div class="cover-btn">OPEN INDEX →</div>
+  <div class="cover-spec">12 MONTHS · 6 NOTES · 9 : 19.5 FOR IPHONE</div>
+</div>
+
+<!-- PAGE 2: INDEX -->
+<div class="page" id="p2">
+  <div class="top-meta">
+    <span>BOMGYEOL · 봄결 잡화점</span>
+    <span>NO.07 · MONO</span>
+  </div>
+  <div class="tab-bar">
+    <div class="tab-row-main">
+      <div class="tab active">INDEX</div>
+      <div class="tab">YEAR</div>
+      <div class="tab">NOTE</div>
+    </div>
+    <div class="tab-row-months">
+      <div class="tab-m">1월</div><div class="tab-m">2월</div><div class="tab-m">3월</div><div class="tab-m">4월</div><div class="tab-m">5월</div><div class="tab-m">6월</div>
+      <div class="tab-m">7월</div><div class="tab-m">8월</div><div class="tab-m">9월</div><div class="tab-m">10월</div><div class="tab-m">11월</div><div class="tab-m">12월</div>
+    </div>
+  </div>
+
+  <div class="idx-head">
+    <div class="idx-title serif">Index</div>
+    <div class="idx-sub">목차 &amp; 사용 가이드</div>
+  </div>
+
+  <div class="idx-tip">
+    <strong>텍스트 입력 최적화</strong> · 좁은 폰 화면에 맞춰 넓은 여백과 카드형 메모 공간을 배치했어요. 상단 탭으로 어느 페이지든 바로 이동합니다.
+  </div>
+
+  <div class="sec-label">YEARLY PLAN</div>
+  <div class="year-card">
+    <span class="left">연간 계획 · 12개월 키워드</span>
+    <span class="right">p.03 →</span>
+  </div>
+
+  <div class="sec-label">MONTHLY · 01 — 12</div>
+  <div class="month-grid">
+    <div class="m-card"><div><span class="num serif">01</span><span class="name">1월 · JAN</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">02</span><span class="name">2월 · FEB</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">03</span><span class="name">3월 · MAR</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">04</span><span class="name">4월 · APR</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">05</span><span class="name">5월 · MAY</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">06</span><span class="name">6월 · JUN</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">07</span><span class="name">7월 · JUL</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">08</span><span class="name">8월 · AUG</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">09</span><span class="name">9월 · SEP</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">10</span><span class="name">10월 · OCT</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">11</span><span class="name">11월 · NOV</span></div><span class="arrow">→</span></div>
+    <div class="m-card"><div><span class="num serif">12</span><span class="name">12월 · DEC</span></div><span class="arrow">→</span></div>
+  </div>
+
+  <div class="sec-label">NOTE · 6 PAGES</div>
+  <div class="note-row">
+    <span>도트 2 · 모눈 2 · 줄 1 · 빈 1</span>
+    <span>p.16 — 21 →</span>
+  </div>
+
+  <div class="page-foot"><span>봄결 잡화점 · 만년 먼슬리</span><span>02 / 21</span></div>
+</div>
+
+<!-- PAGE 4: MONTHLY 01 -->
+<div class="page" id="p4">
+  <div class="top-meta">
+    <span>BOMGYEOL · 봄결 잡화점</span>
+    <span>YEAR 20____</span>
+  </div>
+  <div class="tab-bar">
+    <div class="tab-row-main">
+      <div class="tab">INDEX</div>
+      <div class="tab">YEAR</div>
+      <div class="tab">NOTE</div>
+    </div>
+    <div class="tab-row-months">
+      <div class="tab-m active">1월</div><div class="tab-m">2월</div><div class="tab-m">3월</div><div class="tab-m">4월</div><div class="tab-m">5월</div><div class="tab-m">6월</div>
+      <div class="tab-m">7월</div><div class="tab-m">8월</div><div class="tab-m">9월</div><div class="tab-m">10월</div><div class="tab-m">11월</div><div class="tab-m">12월</div>
+    </div>
+  </div>
+
+  <div class="m-header">
+    <div class="m-num-wrap">
+      <span class="m-num serif">01</span>
+      <span class="m-eng">JANUARY · 1월</span>
+    </div>
+    <div class="m-nav">
+      <span>← 12월</span>
+      <span>2월 →</span>
+    </div>
+  </div>
+
+  <div class="cal-card">
+    <div class="cal-dow">
+      <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div class="sun">일</div>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+      <div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div><div class="cal-cell">□</div>
+    </div>
+  </div>
+
+  <div class="text-card focus">
+    <div class="card-label"><span>MONTHLY FOCUS · MEMO</span><span>텍스트 입력 공간</span></div>
+  </div>
+
+  <div class="text-card todo">
+    <div class="card-label"><span>TO-DO CHECKLIST</span><span>넓직한 줄 간격</span></div>
+    <div class="todo-item"><div class="chk"></div></div>
+    <div class="todo-item"><div class="chk"></div></div>
+    <div class="todo-item"><div class="chk"></div></div>
+    <div class="todo-item"><div class="chk"></div></div>
+    <div class="todo-item"><div class="chk"></div></div>
+  </div>
+
+  <div class="page-foot"><span>봄결 잡화점 · 만년 먼슬리</span><span>04 / 21</span></div>
+</div>
+
+</body>
+</html>
