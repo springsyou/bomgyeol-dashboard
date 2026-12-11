@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FANDOM ARCHIVE · 실시간 시계 &amp; D-DAY</title>
+<style>
+  :root{
+    --ink:#EEF2FB; --sub:#94A2C0; --line:rgba(255,255,255,.13);
+    --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.03);
+    --holo:linear-gradient(90deg,#A9D6FF,#C6B4FF,#FFC6E4,#FFF0C2,#B6FBE3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
+    color:var(--ink); background:#0A0E1A; overflow:hidden;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+  }
+  .stage{
+    position:relative; height:100vh; min-height:180px;
+    display:grid; grid-template-columns:1.12fr .88fr; align-items:stretch;
+    background:
+      radial-gradient(900px 420px at 82% -10%, rgba(120,140,255,.30), transparent 62%),
+      radial-gradient(700px 380px at 8% 118%, rgba(150,120,255,.24), transparent 60%),
+      linear-gradient(160deg,#0B1020 0%,#131A33 52%,#0A0E1C 100%);
+  }
+  .stage::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:56px 56px, 56px 56px;
+    mask-image:radial-gradient(120% 90% at 50% 40%, #000 45%, transparent 100%);
+  }
+  .stage::after{
+    content:""; position:absolute; right:-8%; top:-30%; width:56%; height:170%;
+    background:conic-gradient(from 200deg at 50% 50%, rgba(169,214,255,.16), rgba(198,180,255,.14), rgba(255,198,228,.10), rgba(182,251,227,.12), rgba(169,214,255,.16));
+    filter:blur(60px); opacity:.55; pointer-events:none;
+  }
+  .pane{position:relative; z-index:1; padding:clamp(16px,2.6vw,34px) clamp(16px,2.4vw,30px); display:flex; flex-direction:column}
+  .pane + .pane{border-left:1px solid rgba(255,255,255,.075)}
+
+  .kicker{display:flex; align-items:center; gap:9px; font-size:clamp(9px,1.05vw,11px); letter-spacing:.30em; color:var(--sub); text-transform:uppercase}
+  .gem{width:9px;height:9px;background:var(--holo); clip-path:polygon(50% 0,100% 34%,50% 100%,0 34%); flex:none}
+  .rule{height:1px; flex:1; background:linear-gradient(90deg,rgba(255,255,255,.24),transparent)}
+  .dot{width:5px;height:5px;border-radius:50%;background:#9EE7C9;box-shadow:0 0 10px #9EE7C9; flex:none; animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+  .clockwrap{flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0}
+  #time{
+    font-size:clamp(38px,7.6vw,86px); font-weight:600; line-height:.98; letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums; display:flex; align-items:baseline; gap:.06em;
+  }
+  #sec{font-size:.34em; color:#A9B7D6; font-weight:500; letter-spacing:0; margin-left:.08em}
+  #ampm{font-size:.26em; color:#8E9CBB; letter-spacing:.16em; margin-left:.18em; font-weight:600}
+  .dateline{margin-top:clamp(6px,.9vw,12px); display:flex; align-items:center; gap:10px; font-size:clamp(11px,1.35vw,14px); color:#C3CCE2; letter-spacing:.02em}
+  .dateline .bar{width:26px;height:1px;background:rgba(255,255,255,.35)}
+  .tz{margin-top:auto; padding-top:10px; font-size:clamp(9px,1vw,10.5px); letter-spacing:.26em; color:#6E7C9B; text-transform:uppercase}
+
+  .dday-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:clamp(8px,1.2vw,14px)}
+  .dday-head h2{font-size:clamp(11px,1.3vw,13px); font-weight:600; letter-spacing:.22em; color:#DCE4F6; text-transform:uppercase}
+  .dday-head span{font-size:clamp(9px,1vw,10px); letter-spacing:.16em; color:#6E7C9B}
+  .rows{flex:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(7px,1.1vw,12px); min-height:0}
+  .row{display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px;
+       padding:clamp(7px,.95vw,11px) clamp(9px,1.1vw,13px);
+       background:var(--glass); border:1px solid rgba(255,255,255,.085); border-radius:12px;
+       backdrop-filter:blur(9px); transition:border-color .3s, background .3s}
+  .row:hover{border-color:rgba(198,180,255,.45); background:rgba(255,255,255,.075)}
+  .row .nm{font-size:clamp(11px,1.35vw,13.5px); color:#E7EDFA; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .row .dt{font-size:clamp(8.5px,.95vw,10px); color:#7C8AAC; letter-spacing:.06em; margin-top:2px}
+  .badge{font-variant-numeric:tabular-nums; font-size:clamp(12px,1.6vw,16px); font-weight:600; letter-spacing:-.02em;
+         padding:3px 9px; border-radius:8px; color:#0B1020; background:linear-gradient(135deg,#DCE6FF,#B9C6F0)}
+  .badge.soon{background:linear-gradient(135deg,#C6B4FF,#FFC6E4); box-shadow:0 0 18px rgba(198,180,255,.45)}
+  .badge.today{background:linear-gradient(135deg,#FFF0C2,#B6FBE3); box-shadow:0 0 22px rgba(182,251,227,.55)}
+  .foot{margin-top:10px; display:flex; align-items:center; gap:8px; font-size:clamp(8.5px,.95vw,10px); letter-spacing:.24em; color:#6B789A; text-transform:uppercase}
+  .foot .holo{height:2px; width:34px; background:var(--holo); border-radius:2px; opacity:.85}
+
+  @media (max-width:620px){
+    .stage{grid-template-columns:1fr; grid-template-rows:auto 1fr}
+    .pane + .pane{border-left:0; border-top:1px solid rgba(255,255,255,.075)}
+    .clockwrap{padding:4px 0}
+  }
+  @media (max-height:260px){
+    .dateline,.foot{display:none}
+    .rows{gap:6px}
+    .row{padding:6px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="pane">
+    <div class="kicker"><span class="gem"></span>Fandom Archive<span class="rule"></span><span class="dot"></span></div>
+    <div class="clockwrap">
+      <div class="dateline" style="margin:0 0 8px"><span id="greet">좋은 밤이에요</span></div>
+      <div id="time"><span id="hm">00:00</span><span id="sec">00</span><span id="ampm"></span></div>
+      <div class="dateline"><span class="bar"></span><span id="date">—</span></div>
+    </div>
+    <div class="tz">Seoul · KST (UTC+9)</div>
+  </section>
+
+  <section class="pane">
+    <div class="dday-head"><h2>덕질 D-DAY</h2><span id="updated">방금 갱신</span></div>
+    <div class="rows" id="rows"></div>
+    <div class="foot"><span class="holo"></span>since 2026 · personal collection</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const WEEK = ["일","월","화","수","목","금","토"];
+  const KEY = "fandom.dday.v1";
+  const fallback = [
+    {name:"러브레터 팝업 · 성수", date:"2026-12-25"},
+    {name:"최애 생일 카페 · 홍대", date:"2027-01-09"},
+    {name:"시즌2 컴백 · 18시", date:"2027-02-14"}
+  ];
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw){ const v = JSON.parse(raw); if(Array.isArray(v) && v.length) return v; }
+    }catch(e){}
+    return fallback;
+  }
+  const events = load().slice(0,3);
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+  function dayDiff(target, now){
+    const t = new Date(target + "T00:00:00+09:00");
+    if(isNaN(t)) return null;
+    return Math.round((midnight(t) - midnight(now)) / 86400000);
+  }
+  function label(d){
+    if(d === 0) return {txt:"D-DAY", cls:"today"};
+    if(d > 0) return {txt:"D-" + d, cls: d <= 7 ? "soon" : ""};
+    return {txt:"D+" + Math.abs(d), cls:""};
+  }
+  function renderRows(now){
+    $("rows").innerHTML = events.map(e => {
+      const d = dayDiff(e.date, now);
+      const L = label(d === null ? 0 : d);
+      const dt = new Date(e.date + "T00:00:00+09:00");
+      const meta = isNaN(dt) ? e.date : `${dt.getMonth()+1}월 ${dt.getDate()}일 ${WEEK[dt.getDay()]}요일`;
+      return `<div class="row">
+        <div><div class="nm">${e.name}</div><div class="dt">${meta}</div></div>
+        <div class="badge ${L.cls}">${L.txt}</div>
+      </div>`;
+    }).join("");
+  }
+  function tick(){
+    const now = new Date();
+    $("hm").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    $("sec").textContent = pad(now.getSeconds());
+    $("ampm").textContent = now.getHours() < 12 ? "AM" : "PM";
+    $("date").textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 ${WEEK[now.getDay()]}요일`;
+    const h = now.getHours();
+    $("greet").textContent = h < 5 ? "새벽 감성 충전 중" : h < 11 ? "좋은 아침이에요" : h < 17 ? "오후 덕질 타임" : h < 22 ? "저녁, 한 화 어때요" : "좋은 밤이에요";
+    if(now.getSeconds() % 30 === 0) renderRows(now);
+  }
+  renderRows(new Date());
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
