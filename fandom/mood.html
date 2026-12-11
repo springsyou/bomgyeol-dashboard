@@ -67,6 +67,12 @@
   .mood-kr{font-size:clamp(12px,1.55vw,16px); color:color-mix(in srgb,var(--a1) 82%, #fff); letter-spacing:.16em; margin-top:-2px}
   .pick{font-size:clamp(10.5px,1.25vw,13px); line-height:1.62; color:#D3DBEC; max-width:46ch}
   .pick b{color:#fff; font-weight:600}
+  .wm{position:absolute; right:clamp(10px,2vw,24px); top:clamp(6px,1.4vw,16px);
+      font-size:clamp(48px,10vw,96px); font-weight:600; letter-spacing:-.06em; line-height:1;
+      color:rgba(255,255,255,.055); pointer-events:none; user-select:none}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+  .tags span{font-size:clamp(8.5px,.95vw,10px); color:color-mix(in srgb,var(--a1) 65%, #cfd8ec);
+      border-bottom:1px solid color-mix(in srgb,var(--a1) 40%, transparent); padding-bottom:1px; letter-spacing:.06em}
   .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:auto}
   .chip{font-size:clamp(8.5px,1vw,10.5px); color:#C7D2E8; border:1px solid rgba(255,255,255,.14);
         background:rgba(255,255,255,.05); border-radius:8px; padding:4px 9px; letter-spacing:.04em; white-space:nowrap}
@@ -101,6 +107,7 @@
   }
   @media (max-height:300px){
     .chips{display:none}
+    .tags{display:none}
     .mood-en{font-size:20px}
   }
 </style>
@@ -119,10 +126,12 @@
 
   <div class="body">
     <section class="card" role="tabpanel" aria-live="polite">
+      <div class="wm" id="wm" aria-hidden="true">01</div>
       <div class="mood-no" id="no">MOOD 01 / 05</div>
       <div class="mood-en" id="en">Silver Hour</div>
       <div class="mood-kr" id="kr">은빛의 시간</div>
       <p class="pick" id="pick"></p>
+      <div class="tags" id="tags"></div>
       <div class="chips" id="chips"></div>
     </section>
 
@@ -202,6 +211,9 @@
     $("kr").textContent = m.kr;
     const pick = m.picks[pickIdx % m.picks.length];
     $("pick").innerHTML = pick;
+    $("wm").textContent = String(cur+1).padStart(2,"0");
+    const tagSets = [["#은빛정주행","#조용한밤","#재탕"],["#몰아보기","#떡밥회수","#코발트"],["#명대사수집","#위시리스트","#라벤더"],["#심야감성","#티켓팅알람","#벨벳"],["#신작테스트","#서가정리","#프리즘"]];
+    $("tags").innerHTML = tagSets[cur].map(t=>`<span>${t}</span>`).join("");
     const chips = [
       ["BGM", ["새벽 로파이","엔딩곡 무한반복","오케스트라","잔잔한 피아노","시티팝"][cur]],
       ["SNACK", ["따뜻한 라떼","아이스 아메리카노","복숭아 티","다크 초콜릿","탄산수"][cur]],
