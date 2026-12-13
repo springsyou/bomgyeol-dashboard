@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-14T05:35:08+09:00",
+  "updated_at": "2026-12-14T07:35:07+09:00",
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "devices": [
     {
       "dev": "iphone",
       "account": "감자",
       "agent": "피클2",
-      "usage_percent": 3,
+      "usage_percent": 19,
       "ok": true,
-      "watchdog_was_running": true,
-      "watchdog_restarted": true,
+      "watchdog_was_running": false,
+      "watchdog_restarted": false,
       "error": null,
-      "checked_at": "2026-12-14T05:34:14+09:00"
+      "checked_at": "2026-12-14T07:34:13+09:00"
     },
     {
       "dev": "fold",
       "account": "감자튀김",
       "agent": "피클3",
-      "usage_percent": 17,
+      "usage_percent": 50,
       "ok": true,
-      "watchdog_was_running": true,
-      "watchdog_restarted": true,
+      "watchdog_was_running": false,
+      "watchdog_restarted": false,
       "error": null,
-      "checked_at": "2026-12-14T05:34:23+09:00"
+      "checked_at": "2026-12-14T07:34:22+09:00"
     },
     {
       "dev": "tab",
@@ -30,10 +30,10 @@
       "agent": "피클4",
       "usage_percent": null,
       "ok": false,
-      "watchdog_was_running": true,
-      "watchdog_restarted": true,
-      "error": "피클 사용량 화면에서 %를 읽지 못했습니다. 게임으로 돌아가 뺑이를 다시 시작했습니다.",
-      "checked_at": "2026-12-14T05:35:08+09:00"
+      "watchdog_was_running": false,
+      "watchdog_restarted": false,
+      "error": "피클 사용량 화면에서 %를 읽지 못했습니다. 게임으로 돌아갔습니다. 뺑이는 원래 꺼져 있어 시작하지 않았습니다.",
+      "checked_at": "2026-12-14T07:35:07+09:00"
     }
   ]
 }
