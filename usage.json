@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-13T21:34:34+09:00",
+  "updated_at": "2026-12-13T23:34:46+09:00",
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "devices": [
     {
       "dev": "iphone",
       "account": "감자",
       "agent": "피클2",
-      "usage_percent": 93,
+      "usage_percent": 98,
       "ok": true,
       "watchdog_was_running": true,
       "watchdog_restarted": true,
       "error": null,
-      "checked_at": "2026-12-13T21:34:13+09:00"
+      "checked_at": "2026-12-13T23:34:19+09:00"
     },
     {
       "dev": "fold",
@@ -22,18 +22,18 @@
       "watchdog_was_running": true,
       "watchdog_restarted": true,
       "error": null,
-      "checked_at": "2026-12-13T21:34:25+09:00"
+      "checked_at": "2026-12-13T23:34:31+09:00"
     },
     {
       "dev": "tab",
       "account": "양념감자",
       "agent": "피클4",
-      "usage_percent": 76,
+      "usage_percent": 83,
       "ok": true,
       "watchdog_was_running": true,
       "watchdog_restarted": true,
       "error": null,
-      "checked_at": "2026-12-13T21:34:34+09:00"
+      "checked_at": "2026-12-13T23:34:46+09:00"
     }
   ]
 }
