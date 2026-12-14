@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:36:26+09:00",
+  "updated_at": "2026-12-14T17:09:35+09:00",
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "devices": [
     {
@@ -8,10 +8,10 @@
       "agent": "피클2",
       "usage_percent": null,
       "ok": false,
-      "watchdog_was_running": true,
-      "watchdog_restarted": true,
-      "error": "피클 사용량 화면에서 %를 읽지 못했습니다. 게임으로 돌아가 뺑이를 다시 시작했습니다.",
-      "checked_at": "2026-12-14T13:35:50+09:00"
+      "watchdog_was_running": false,
+      "watchdog_restarted": false,
+      "error": "피클 사용량 화면에서 %를 읽지 못했습니다. 게임으로 돌아갔습니다. 뺑이는 원래 꺼져 있어 시작하지 않았습니다.",
+      "checked_at": "2026-12-14T17:08:59+09:00"
     },
     {
       "dev": "fold",
@@ -22,18 +22,18 @@
       "watchdog_was_running": true,
       "watchdog_restarted": true,
       "error": null,
-      "checked_at": "2026-12-14T13:36:11+09:00"
+      "checked_at": "2026-12-14T17:09:14+09:00"
     },
     {
       "dev": "tab",
       "account": "양념감자",
       "agent": "피클4",
-      "usage_percent": 39,
+      "usage_percent": 40,
       "ok": true,
-      "watchdog_was_running": true,
-      "watchdog_restarted": true,
+      "watchdog_was_running": false,
+      "watchdog_restarted": false,
       "error": null,
-      "checked_at": "2026-12-14T13:36:26+09:00"
+      "checked_at": "2026-12-14T17:09:35+09:00"
     }
   ]
 }
