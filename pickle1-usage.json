@@ -1,9 +1,1 @@
-{
-  "devices": [
-    {
-      "agent": "피클1",
-      "usage_percent": 0,
-      "checked_at": "2026-12-14T04:08:00+09:00"
-    }
-  ]
-}
+{"devices": [{"agent": "피클1", "usage_percent": 69, "checked_at": "2026-12-14T17:54:00+09:00"}]}
