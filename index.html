@@ -52,6 +52,18 @@
   .more{background:none; border:none; color:var(--pink); font-weight:700;
     font-size:12.5px; padding:0 2px; cursor:pointer; font-family:inherit;}
   .err{font-size:14px; color:var(--sub); padding:6px 0 10px;}
+  .cmd-targets{display:flex; gap:8px; margin:12px 0 10px;}
+  .cmd-targets button{flex:1; padding:10px 0; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; color:var(--sub); font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
+  .cmd-targets button.on{background:var(--pink); border-color:var(--pink); color:#fff;}
+  .cmd-text{width:100%; min-height:84px; border:1.5px solid var(--line); border-radius:12px;
+    padding:12px; font-size:15px; font-family:inherit; resize:vertical; background:#fff; color:var(--ink);}
+  .cmd-token{width:100%; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px;
+    font-size:13px; font-family:inherit; margin-top:8px; background:#fff; color:var(--ink);}
+  .cmd-send{width:100%; margin-top:10px; padding:13px 0; border:none; border-radius:12px;
+    background:var(--pink); color:#fff; font-weight:800; font-size:15px; cursor:pointer; font-family:inherit;}
+  .cmd-send:disabled{opacity:.5;}
+  .cmd-status{font-size:13px; color:var(--sub); padding:8px 2px 10px; min-height:20px;}
   footer{text-align:center; color:var(--sub); font-size:12px; margin-top:10px; line-height:1.7;}
 </style>
 </head>
@@ -61,6 +73,20 @@
   <h1>AI 비서실 현황판</h1>
   <div class="date" id="today"></div>
 </header>
+<section class="card">
+  <div class="card-top"><div><div class="agent">피클 명령 입력</div>
+  <span class="role">맥 화면공유로 전송</span></div></div>
+  <div class="cmd-targets" id="cmdTargets">
+    <button type="button" data-t="1" class="on">피클1</button>
+    <button type="button" data-t="2">피클2</button>
+    <button type="button" data-t="3">피클3</button>
+    <button type="button" data-t="4">피클4</button>
+  </div>
+  <textarea class="cmd-text" id="cmdText" placeholder="피클한테 보낼 명령을 입력하세요"></textarea>
+  <input class="cmd-token" id="cmdToken" type="password" placeholder="전송 인증 토큰 (처음 한 번만 입력, 이 기기에만 저장)">
+  <button type="button" class="cmd-send" id="cmdSend">보내기</button>
+  <div class="cmd-status" id="cmdStatus"></div>
+</section>
 <main id="board"></main>
 <footer>각 AI가 자기 현황만 갱신합니다<br>1분마다 자동 새로고침</footer>
 <script>
@@ -125,6 +151,60 @@
     "일 (" + DAYS[now.getDay()] + ")</b> · AI별 진행 상황";
   load();
   setInterval(load, 60000);
+
+  // 피클 명령 입력: 맥 뷰어 큐 엔드포인트로 전송하면 뮤즈 훅이 본사 공간
+  // 액션(맥 화면공유)으로 피클 기본 채팅에 입력·전송한다. 토큰은 페이지에
+  // 박지 않고 대장이 처음 한 번 입력해 이 기기 localStorage에만 저장한다.
+  var CMD_URL = "https://mac-mini.tail4f2118.ts.net/pickle-cmd";
+  var cmdTarget = 1;
+  var tokenInput = document.getElementById("cmdToken");
+  tokenInput.value = localStorage.getItem("pickleCmdToken") || "";
+  document.getElementById("cmdTargets").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-t]");
+    if(!b) return;
+    cmdTarget = parseInt(b.getAttribute("data-t"), 10);
+    var btns = this.querySelectorAll("button");
+    for(var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i] === b);
+  });
+  function cmdSay(msg){ document.getElementById("cmdStatus").textContent = msg; }
+  function pollCmd(id, token, tries){
+    if(tries <= 0){ cmdSay("전송 접수됨. 상태 확인은 본사 공간에서 해주세요."); return; }
+    fetch(CMD_URL + "?k=" + encodeURIComponent(token) + "&id=" + encodeURIComponent(id))
+      .then(function(r){ return r.json(); })
+      .then(function(st){
+        if(st.status === "sent") cmdSay("피클" + cmdTarget + "한테 전송 시작했어요. 입력까지 몇 분 걸릴 수 있어요.");
+        else if(st.status === "failed") cmdSay("전송 실패: " + (st.error || "알 수 없음"));
+        else setTimeout(function(){ pollCmd(id, token, tries - 1); }, 10000);
+      })
+      .catch(function(){ setTimeout(function(){ pollCmd(id, token, tries - 1); }, 10000); });
+  }
+  document.getElementById("cmdSend").addEventListener("click", function(){
+    var text = document.getElementById("cmdText").value.trim();
+    var token = tokenInput.value.trim();
+    if(!text){ cmdSay("명령을 입력하세요."); return; }
+    if(!token){ cmdSay("전송 인증 토큰을 입력하세요."); return; }
+    localStorage.setItem("pickleCmdToken", token);
+    var btn = this;
+    btn.disabled = true;
+    cmdSay("접수 중…");
+    fetch(CMD_URL + "?k=" + encodeURIComponent(token), {
+      method: "POST",
+      headers: {"Content-Type": "text/plain"},
+      body: JSON.stringify({target: cmdTarget, text: text})
+    }).then(function(r){
+      if(r.status === 403) throw new Error("토큰이 틀렸어요.");
+      return r.json();
+    }).then(function(res){
+      btn.disabled = false;
+      if(!res.ok){ cmdSay("접수 실패: " + (res.error || "")); return; }
+      document.getElementById("cmdText").value = "";
+      cmdSay("접수됐어요. 전송 중…");
+      pollCmd(res.id, token, 30);
+    }).catch(function(err){
+      btn.disabled = false;
+      cmdSay("접수 실패: " + err.message);
+    });
+  });
 </script>
 </body>
 </html>
