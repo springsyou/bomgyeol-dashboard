@@ -1,0 +1,9 @@
+# 공개 저장소 업로드 금지: 상품 PDF·제안서/엑셀·압축파일·상품 자산 폴더
+*.pdf
+*.xlsx
+*.xls
+*.zip
+assets/blog_*
+assets/chinese_*
+assets/idus_*
+assets/kmong_*
