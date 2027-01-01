@@ -1,1 +1,13 @@
-{"devices": [{"agent": "피클1", "checked_at": "2027-01-01T10:00:00+09:00", "invite_remaining": 5, "invite_checked_at": "2026-12-28T17:51:09+09:00", "source": "phone-manual", "usage_percent": 81}], "updated_at": "2027-01-01T10:00:58+09:00"}
+{
+  "devices": [
+    {
+      "agent": "피클1",
+      "checked_at": "2027-01-01T10:00:00+09:00",
+      "invite_remaining": 0,
+      "invite_checked_at": "2027-01-01T10:08:00+09:00",
+      "source": "phone-manual",
+      "usage_percent": 81
+    }
+  ],
+  "updated_at": "2027-01-01T10:12:28+09:00"
+}
