@@ -3,12 +3,12 @@
     {
       "account": "감자",
       "agent": "피클2",
-      "checked_at": "2027-01-01T09:58:00+09:00",
+      "checked_at": "2027-01-02T03:23:00+09:00",
       "dev": "iphone",
       "error": null,
       "invite_remaining": 0,
       "ok": true,
-      "usage_percent": 7,
+      "usage_percent": 25,
       "invite_checked_at": "2027-01-01T10:03:00+09:00"
     },
     {
@@ -25,16 +25,16 @@
     {
       "account": "양념감자",
       "agent": "피클4",
-      "checked_at": "2027-01-01T15:13:47+09:00",
+      "checked_at": "2027-01-02T03:25:00+09:00",
       "dev": "tab",
       "error": null,
       "invite_remaining": 0,
       "ok": true,
-      "usage_percent": 13,
+      "usage_percent": 24,
       "invite_checked_at": "2027-01-01T15:22:20+09:00"
     }
   ],
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "source": "phone-manual",
-  "updated_at": "2027-01-01T21:06:01+09:00"
+  "updated_at": "2027-01-02T03:27:58+09:00"
 }
