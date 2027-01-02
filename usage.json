@@ -3,13 +3,13 @@
     {
       "account": "감자",
       "agent": "피클2",
-      "checked_at": "2027-01-02T12:27:14+09:00",
+      "checked_at": "2027-01-02T14:14:32+09:00",
       "dev": "iphone",
       "error": null,
       "invite_remaining": 0,
       "ok": true,
       "usage_percent": 6,
-      "invite_checked_at": "2027-01-01T10:03:00+09:00"
+      "invite_checked_at": "2027-01-02T14:14:32+09:00"
     },
     {
       "account": "감자튀김",
@@ -36,5 +36,5 @@
   ],
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "source": "phone-manual",
-  "updated_at": "2027-01-02T13:55:37+09:00"
+  "updated_at": "2027-01-02T14:14:32+09:00"
 }
