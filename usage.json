@@ -14,27 +14,27 @@
     {
       "account": "감자튀김",
       "agent": "피클3",
-      "checked_at": "2027-01-02T13:29:56+09:00",
+      "checked_at": "2027-01-02T13:55:37+09:00",
       "dev": "fold",
       "error": null,
-      "invite_remaining": 0,
+      "invite_remaining": 5,
       "ok": true,
-      "usage_percent": 33,
-      "invite_checked_at": "2027-01-01T10:11:00+09:00"
+      "usage_percent": 34,
+      "invite_checked_at": "2027-01-02T13:55:37+09:00"
     },
     {
       "account": "양념감자",
       "agent": "피클4",
-      "checked_at": "2027-01-02T13:31:02+09:00",
+      "checked_at": "2027-01-02T13:55:37+09:00",
       "dev": "tab",
       "error": null,
-      "invite_remaining": 0,
+      "invite_remaining": 5,
       "ok": true,
       "usage_percent": 11,
-      "invite_checked_at": "2027-01-01T15:22:20+09:00"
+      "invite_checked_at": "2027-01-02T13:55:37+09:00"
     }
   ],
   "reset_note": "사용량은 매일 새벽 4시(KST) 초기화. 0%는 미사용이 아님.",
   "source": "phone-manual",
-  "updated_at": "2027-01-02T13:36:50+09:00"
+  "updated_at": "2027-01-02T13:55:37+09:00"
 }
