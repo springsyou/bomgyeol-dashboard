@@ -2,12 +2,12 @@
   "devices": [
     {
       "agent": "피클1",
-      "checked_at": "2027-01-02T12:29:39+09:00",
+      "checked_at": "2027-01-02T13:32:13+09:00",
       "invite_remaining": 0,
       "invite_checked_at": "2027-01-01T15:18:52+09:00",
       "source": "phone-manual",
       "usage_percent": 39
     }
   ],
-  "updated_at": "2027-01-02T12:32:53+09:00"
+  "updated_at": "2027-01-02T13:36:50+09:00"
 }
